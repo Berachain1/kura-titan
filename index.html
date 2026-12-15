@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>KURA TITAN | Fleet 04</title
+  ><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #042938;
+      color: #efffff;
+      font: 13px system-ui;
+      overflow: hidden;
+    }
+    #sea,
+    main {
+      position: fixed;
+      inset: 0;
+      touch-action: none;
+    }
+    main {
+      pointer-events: none;
+      background: linear-gradient(
+        #00182490,
+        transparent 24%,
+        transparent 65%,
+        #001824ab
+      );
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+    }
+    header {
+      top: 17px;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: 3px;
+    }
+    em,
+    b {
+      color: #66f7d4;
+      font-style: normal;
+    }
+    small {
+      display: block;
+      font: bold 10px monospace;
+      letter-spacing: 1.5px;
+      margin: 4px 0;
+      color: #c0e2ea;
+    }
+    footer {
+      bottom: 16px;
+      align-items: end;
+    }
+    button,
+    select,
+    article,
+    aside,
+    #map,
+    #touch {
+      pointer-events: auto;
+      color: white;
+      background: #032331ed;
+      border: 1px solid #bbefff38;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font: 600 12px system-ui;
+    }
+    button:hover,
+    .on {
+      color: #062831;
+      background: #66f7d4;
+    }
+    #stop {
+      color: #ffac92;
+    }
+    #stop:hover {
+      color: #60211b;
+    }
+    article {
+      width: 221px;
+      padding: 15px;
+      cursor: default;
+    }
+    #map {
+      width: 177px;
+      padding: 0;
+    }
+    nav {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: max-content;
+      max-width: 95%;
+    }
+    #note {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 10px;
+      text-shadow: 0 2px 6px black;
+    }
+    aside {
+      position: absolute;
+      right: 2%;
+      top: 82px;
+      width: 320px;
+      max-width: 95%;
+      max-height: calc(100% - 100px);
+      overflow: auto;
+      padding: 16px;
+      cursor: default;
+      z-index: 5;
+    }
+    aside button {
+      background: #104454;
+      margin: 2px;
+    }
+    h3 {
+      font-size: 13px;
+      margin: 16px 0 7px;
+      color: #6bf7de;
+    }
+    label,
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 7px 0;
+      gap: 5px;
+    }
+    input[type="range"] {
+      width: 106px;
+      accent-color: #56ecc5;
+    }
+    #rows button {
+      width: 98%;
+      text-align: left;
+    }
+    #touch {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 76px;
+      width: 136px;
+      text-align: center;
+      touch-action: none;
+    }
+    #hide {
+      pointer-events: auto;
+    }
+    #err {
+      position: absolute;
+      top: 40%;
+      left: 10%;
+      right: 10%;
+    }
+    body.clean main {
+      display: none;
+    }
+    #restore {
+      display: none;
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      opacity: 0.35;
+    }
+    body.clean #restore {
+      display: block;
+    }
+    @media (max-width: 940px) {
+      footer {
+        bottom: 111px;
+      }
+      button,
+      select {
+        font-size: 11px;
+        padding: 8px 5px;
+      }
+      article {
+        width: 159px;
+        font-size: 11px;
+        padding: 8px;
+      }
+      #map {
+        width: 113px;
+      }
+      strong {
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+      small {
+        font-size: 9px;
+        letter-spacing: 0;
+      }
+      header {
+        flex-wrap: wrap;
+        top: 7px;
+      }
+      #note {
+        font-size: 13px;
+      }
+      nav {
+        bottom: 6px;
+      }
+      #touch {
+        bottom: 64px;
+      }
+    }
+    @media (max-height: 510px) {
+      footer {
+        bottom: 8px;
+      }
+      #map {
+        width: 90px;
+      }
+      article {
+        width: 130px;
+      }
+      nav {
+        max-width: 52%;
+      }
+      #touch {
+        bottom: 56px;
+      }
+    }</style
+  ><link rel="stylesheet" href="style.css"><body class="pending"><canvas id="sea"></canvas>
+  <main><button id="exitReef">← Return to Fleet</button>
+    <header>
+      <div>
+        <strong>KURA <em>TITAN</em></strong
+        ><small>RAJA AMPAT / FLEET 04</small>
+      </div>
+      <div>
+        <button id="help">Help</button> <button id="audio">Sound on</button> <button id="stop">Ⅱ Pause</button>
+        <button id="menu">☰ Controls</button> <button id="hide">H</button>
+      </div>
+    </header>
+    <footer>
+      <canvas width="360" height="360" id="map"></canvas>
+      <article id="stats"></article>
+    </footer>
+    <nav>
+      <div id="note"></div>
+      <select id="unit"></select>
+      <select id="cam"></select>
+      <button id="manual">Manual</button> <button id="call">Pickup</button>
+      <button id="add">＋ Debris</button>
+    </nav>
+    <div id="touch" hidden></div>
+    <aside id="panel" hidden>
+      <button style="float: right" id="close">✕</button>
+      <h3>FLEET</h3>
+      <div id="rows"></div>
+      <button id="deploy">Deploy</button
+      ><button id="recall">Recall all</button
+      ><button id="more">＋ Robot</button><button id="less">− Robot</button>
+      <h3>SELECTED UNIT</h3>
+      <button id="dive">Dive</button><button id="up">Surface</button
+      ><button id="scan">Scan</button><button id="grab">Collect</button
+      ><button id="solar">Charge</button><button id="home">Return</button
+      ><button id="diag">Diagnostics</button>
+      <div id="health"></div>
+      <h3>VESSELS & PORT</h3>
+      <select id="vessel"></select
+      ><button id="dispatch">Dispatch</button><button id="swap">Swap</button
+      ><button id="port">Return to port</button><button id="unload">Unload</button
+      ><label
+        >Auto pickup<input id="pickup" type="checkbox" checked
+      /></label>
+      <div id="manifest"></div>
+      <h3>ENVIRONMENT</h3>
+      <label>Auto debris<input type="checkbox" checked id="spawn" /></label>
+      <label
+        >Weather<select id="weather">
+          <option>Clear</option>
+          <option>Overcast</option>
+          <option>Rain</option>
+        </select></label
+      >
+      <label
+        >Light<select id="day">
+          <option>Day</option>
+          <option>Dusk</option>
+          <option>Night</option>
+          <option>Cycle</option>
+        </select></label
+      >
+      <label
+        >Time<select id="rate">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="5">5×</option>
+        </select></label
+      >
+      <div id="env"></div>
+      <h3>RESEARCH · TRIAL SETTINGS</h3>
+      <div id="research"></div>
+      <button id="start">Restart trial</button
+      ><button id="csv">Export CSV</button>
+      <div id="report"></div>
+      <hr />
+      <button id="reset">Reset</button>
+      <p id="msg"></p>
+    </aside>
+  </main>
+  <button id="restore">Show UI</button>
+  <div id="err"></div>
+  <div id="welcome">
+ <div class="mark">◈ &nbsp; TITAN &nbsp; / &nbsp; MARINE LAB</div>
+ <div class="hero"><div class="eyebrow">RAJA AMPAT &nbsp; • &nbsp; INDONESIA</div>
+ <h1>KURA <br><em>TITAN</em></h1>
+ <p>Guide a fleet of robotic sea turtles from the reef to an autonomous collection vessel.</p>
+ <button id="launch" disabled>Preparing reef…</button>
+ <div style="margin-top:13px"><label style="justify-content:flex-start"><input id="initialSpawn" type="checkbox" checked> Auto debris</label></div><div class="links"><button id="guide">How It Works</button><button id="tour">Explore Reef ↗</button></div></div>
+ <div class="caption">KT–01 &nbsp; / &nbsp; SOLAR TURTLE &nbsp; • &nbsp; 04</div>
+</div>
+<dialog id="info"><button id="back" style="float:right">Close ✕</button><small>FIELD GUIDE &nbsp; / &nbsp; KURA TITAN</small>
+<h2>From reef to port</h2>
+<p>Click <b>Activate Fleet</b> to begin autonomous collection with the full dashboard. <b>Explore Reef</b> is only a scenic underwater tour: the camera drifts through the coral gardens on its own while the fleet keeps working, with the instruments hidden. Drag to look around while the tour keeps drifting; dragging will not cancel it. Use <b>Return to Fleet</b> at the bottom left to go back to the dashboard. Press H to hide or restore the instruments.</p>
+<h3>01 &nbsp; Find and retrieve</h3>
+<p>Select a KT unit. The round radar shows the fleet in blue, your turtle in mint, debris in amber and vessels in white. A robot claims a target, changes depth, extends its grippers and stows the item. Local steering compares predicted paths and turns away from traffic. Scan shows the detection radius.</p>
+<h3>02 &nbsp; Follow a handoff</h3>
+<p>A full turtle surfaces at its own rendezvous. Its amber light pulses with a short tone. Switch to Vessel to see the autonomous crane exchange containers. Each catamaran carries two loads and returns when full or when the queue clears. At Port the cargo is sorted into PET, metal and other waste.</p>
+<h3>03 &nbsp; Take control</h3>
+<p>Manual mode uses W/S for thrust, A/D to steer and Q/E to dive or rise. Use Collect within 2.6 m and Pickup for a partial load. Select Auto to release control. Drag to orbit, scroll to zoom, or pick Free to fly with the same keys. Sound toggles waves and beacon tones.</p>
+<h3>04 &nbsp; Run an experiment</h3>
+<p>Open Controls → Research. Change the number of robots or vessels, then Restart trial. Turn off Auto debris before launch for a fixed inventory. Compare delivered mass, energy and waiting time over equal durations. Export CSV for the event log. The total should equal sea + robots + vessels + port.</p>
+</dialog>
+<script src="three.min.js"></script>
+  <script src="model.js"></script>
+  <script src="world.js"></script>
+  <script src="fleet.js"></script>
+  <script src="experience.js"></script>
+  <script src="app.js"></script>
+</html>

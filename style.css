@@ -1,0 +1,205 @@
+#map {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #031b29cc;
+  box-shadow: 0 0 0 4px #0a303746;
+}
+#welcome {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #001627f5, #00203699 34%, transparent 66%),
+    linear-gradient(0deg, #001727ac, transparent 33%);
+  color: white;
+}
+.mark,
+.caption,
+.eyebrow {
+  font: 700 11px monospace;
+  letter-spacing: 2px;
+}
+.mark {
+  position: absolute;
+  top: 6%;
+  left: 7%;
+}
+.caption {
+  position: absolute;
+  bottom: 6%;
+  right: 6%;
+  color: #bbebe8;
+}
+.eyebrow {
+  color: #70f4dc;
+}
+.hero {
+  position: absolute;
+  left: 7%;
+  top: 52%;
+  transform: translateY(-50%);
+  max-width: 37vw;
+}
+h1 {
+  font: 950 clamp(64px, min(9vw, 15vh), 150px)/0.84 Arial;
+  letter-spacing: -0.065em;
+  margin: 25px 0;
+}
+.hero p {
+  line-height: 1.6;
+  max-width: 340px;
+  color: #d1ebef;
+  font-size: clamp(14px, 1.28vw, 19px);
+  margin: 0 0 24px;
+}
+#launch {
+  color: #042a32;
+  background: #79ffdb;
+  padding: 17px 24px;
+  font-size: 16px;
+  min-width: 230px;
+  text-align: left;
+  transition: 0.25s;
+}
+#launch:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px #68ffdd52;
+}
+.links {
+  margin-top: 10px;
+}
+.links button {
+  background: none;
+  border: none;
+  padding-left: 0;
+  margin-right: 15px;
+  color: white;
+}
+.links button:hover,
+a {
+  color: #7affe4;
+}
+dialog {
+  background: #042432fa;
+  border: 1px solid #92fbe759;
+  color: white;
+  width: min(610px, 92vw);
+  padding: 28px;
+  border-radius: 18px;
+  line-height: 1.62;
+  font-size: 15px;
+  max-height: 84vh;
+}
+dialog::backdrop {
+  background: #011320b8;
+  backdrop-filter: blur(6px);
+}
+dialog h2 {
+  font-size: 29px;
+  margin-bottom: 0;
+}
+dialog h3 {
+  font-size: 17px;
+}
+dialog p {
+  color: #cae0e6;
+}
+#err {
+  z-index: 12;
+  background: #032639;
+}
+#err:empty {
+  display: none;
+}
+body.pending main,
+body.pending #restore {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    top: auto;
+    bottom: 5%;
+    transform: none;
+    max-width: 90vw;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 11vw, 78px);
+    margin: 13px 0;
+  }
+  .hero h1 br {
+    display: none;
+  }
+  .caption {
+    display: none;
+  }
+  #welcome {
+    background: linear-gradient(
+      0deg,
+      #001925 3%,
+      #00263aaa 42%,
+      transparent 73%
+    );
+  }
+  .hero p {
+    margin-bottom: 13px;
+  }
+  .mark {
+    top: 4%;
+  }
+}
+@media (max-height: 530px) {
+  .hero h1 {
+    font-size: 48px;
+    margin: 12px 0;
+  }
+  .hero p,
+  .caption {
+    display: none;
+  }
+  .mark {
+    top: 3%;
+  }
+  .hero {
+    max-width: 52vw;
+    top: 55%;
+  }
+  #launch {
+    padding: 10px;
+  }
+  .links {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 650px) {
+  header > div:last-child {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  header button {
+    padding: 7px 5px;
+  }
+  aside {
+    top: 88px;
+  }
+}
+#exitReef {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 5;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.touring #exitReef {
+  display: block;
+}
+.touring nav,
+.touring footer,
+.touring aside,
+.touring #menu,
+.touring #stop,
+.touring #touch {
+  display: none;
+}
